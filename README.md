@@ -93,6 +93,23 @@ Sau khi seed lại, hãy khởi động lại backend. Danh sách set dùng cho 
 
 **Dừng DB:** `powershell -ExecutionPolicy Bypass -File scripts\stop-db.ps1`.
 
+## Bản chạy trên VPS (gửi APK cho bạn bè)
+
+Backend và PostgreSQL đã được triển khai trên VPS, bạn bè **chỉ cần cài APK bản VPS**, không phải dựng gì.
+
+- **Địa chỉ:** `https://toiuu-168-107-81-20.sslip.io` (HTTPS, chứng chỉ Let's Encrypt). Kiểm tra nhanh: mở `https://toiuu-168-107-81-20.sslip.io/health` trên trình duyệt.
+- **APK:** `cd android; .\gradlew.bat assembleVps` → `androidppuild\outputspkpspp-vps.apk`. Package `vn.edu.kma.nhom5.toiuu.vps`, nên cài song song được với bản debug. Bản này không cho phép HTTP.
+- **Cài trên điện thoại thật:** bật "Cài ứng dụng không rõ nguồn gốc" cho app dùng để mở file APK (Zalo, Files…), rồi mở file APK. APK được ký bằng debug key nên Play Protect có thể cảnh báo; chọn "Vẫn cài đặt".
+- **Trên VPS** (Ubuntu 26.04 ARM, Oracle Cloud):
+  - PostgreSQL 18 chỉ nghe ở `127.0.0.1:5432`. Mật khẩu DB ngẫu nhiên nằm trong `/etc/toiuu-demo.env` (quyền 600).
+  - Service systemd `toiuu-demo` chạy uvicorn ở `127.0.0.1:8000`. Site nginx riêng là `/etc/nginx/sites-available/toiuu` (bản gốc ở `deploy/nginx-toiuu.conf`) và không dùng chung cấu hình với các site khác.
+  - Cập nhật code: push lên GitHub rồi chạy trên VPS `sh ~/ToiUuDemo/deploy/deploy.sh`. Muốn tạo lại dữ liệu thì thêm `--seed` (khoảng 1–2 phút).
+  - Xem log: `journalctl -u toiuu-demo -f`.
+- **Lưu ý khi đo qua VPS:**
+  - "Độ trễ HTTP (đo ở app)" và các thời gian tải đã **gồm độ trễ mạng Internet** từ điện thoại tới VPS, nên sẽ khác lúc chạy local. Muốn so sánh tác động của DB thì xem dòng "Độ trễ SQL (đo ở backend)" và các phép "đo ở backend" của mục 4.
+  - Server dùng chung: **mỗi lúc chỉ một người nên bấm chạy**. Bộ đếm pool (mục 4) là của chung, và chạy đồng thời sẽ làm nhiễu số của nhau.
+  - API để mở, không có mã truy cập: ai biết địa chỉ cũng gọi được, kể cả các API tạo tải cho DB. Nên tắt service sau buổi báo cáo: `sudo systemctl disable --now toiuu-demo`.
+
 ## Quy trình đo chung (áp dụng cho cả 5 mục)
 
 - **Nút chạy:** mỗi mục có 3 nút.
