@@ -24,6 +24,14 @@ android {
             isMinifyEnabled = false
             buildConfigField("String", "BASE_URL", "\"https://example.invalid\"")
         }
+        // Ban gui cho ban be: goi backend tren VPS qua HTTPS (khong co cau hinh cho phep HTTP).
+        // Ky bang debug keystore de cai truc tiep; cai song song duoc voi ban debug nho applicationIdSuffix.
+        create("vps") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".vps"
+            matchingFallbacks += listOf("debug")
+            buildConfigField("String", "BASE_URL", "\"https://toiuu-168-107-81-20.sslip.io\"")
+        }
     }
     buildFeatures {
         compose = true

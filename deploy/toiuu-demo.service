@@ -1,0 +1,16 @@
+[Unit]
+Description=Toi uu phan mem di dong - backend demo Nhom 5 (FastAPI)
+After=network-online.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ToiUuDemo/backend
+EnvironmentFile=/etc/toiuu-demo.env
+# Chi nghe tren loopback; nginx (site toiuu) proxy tu HTTPS vao day
+ExecStart=/home/ubuntu/.local/bin/uv run --frozen uvicorn app.main:app --host 127.0.0.1 --port 8000 --log-level warning
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
