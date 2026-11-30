@@ -98,7 +98,7 @@ Sau khi seed lại, hãy khởi động lại backend. Danh sách set dùng cho 
 Backend và PostgreSQL đã được triển khai trên VPS, bạn bè **chỉ cần cài APK bản VPS**, không phải dựng gì.
 
 - **Địa chỉ:** `https://toiuu-168-107-81-20.sslip.io` (HTTPS, chứng chỉ Let's Encrypt). Kiểm tra nhanh: mở `https://toiuu-168-107-81-20.sslip.io/health` trên trình duyệt.
-- **APK:** `cd android; .\gradlew.bat assembleVps` → `androidppuild\outputspkpspp-vps.apk`. Package `vn.edu.kma.nhom5.toiuu.vps`, nên cài song song được với bản debug. Bản này không cho phép HTTP.
+- **APK:** `cd android; .\gradlew.bat assembleVps` → `android\app\build\outputs\apk\vps\app-vps.apk`. Package `vn.edu.kma.nhom5.toiuu.vps`, nên cài song song được với bản debug. Bản này không cho phép HTTP.
 - **Cài trên điện thoại thật:** bật "Cài ứng dụng không rõ nguồn gốc" cho app dùng để mở file APK (Zalo, Files…), rồi mở file APK. APK được ký bằng debug key nên Play Protect có thể cảnh báo; chọn "Vẫn cài đặt".
 - **Trên VPS** (Ubuntu 26.04 ARM, Oracle Cloud):
   - PostgreSQL 18 chỉ nghe ở `127.0.0.1:5432`. Mật khẩu DB ngẫu nhiên nằm trong `/etc/toiuu-demo.env` (quyền 600).
