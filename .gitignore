@@ -1,0 +1,13 @@
+.pgdata/
+backend/.venv/
+backend/media/
+backend/plans/
+__pycache__/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.log
+.shots/
+android/.kotlin/
+.idea/

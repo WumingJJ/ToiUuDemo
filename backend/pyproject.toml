@@ -1,0 +1,16 @@
+[project]
+name = "toiuu-demo-backend"
+version = "0.1.0"
+description = "Backend demo thuc nghiem - Toi uu phan mem di dong (Nhom 5)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.9",
+    "sqlalchemy>=2.1.9",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[tool.uv]
+# Chi dung ban phat hanh it nhat 7 ngay truoc ngay dung demo
+exclude-newer = "2026-11-22T00:00:00Z"

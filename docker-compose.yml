@@ -1,0 +1,20 @@
+# PostgreSQL cho demo (phương án Docker). Cổng host 55432 giống cluster local trong scripts/start-db.ps1
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: toiuu-demo-db
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: toiuu_demo
+    ports:
+      - "55432:5432"
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d toiuu_demo"]
+      interval: 3s
+      retries: 20
+volumes:
+  pgdata:
